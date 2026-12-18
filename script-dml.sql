@@ -95,3 +95,65 @@ INSERT INTO ShowPatrocinio (id_show, id_patrocinador, valor_cota, tipo_cota, dat
 (3, 2, 7500.00, 'Master', '2026-05-02'),
 (4, 5, 4000.00, 'Ouro', '2026-05-28'),
 (5, 1, 6000.00, 'Master', '2026-06-15');
+
+
+-- =========================================================================
+-- Cenário X — Auditoria e Atualização Cadastral/Operacional (8 UPDATEs)
+-- =========================================================================
+
+-- Atualizações na tabela ShowEvento (3 registros)
+UPDATE ShowEvento
+SET observacao = 'Show encerrado com lotação máxima e sem incidentes.'
+WHERE id_show = 1;
+
+UPDATE ShowEvento
+SET observacao = 'Apresentação acústica gravada ao vivo.'
+WHERE id_show = 2;
+
+UPDATE ShowEvento
+SET status_show = 'Realizado',
+    preco_ingresso = 90.00,
+    observacao = 'Virada de lote aplicada e show realizado com sucesso.'
+WHERE id_show = 3;
+
+-- Atualizações na tabela Integrante (2 registros)
+UPDATE Integrante
+SET telefone = '(11) 99988-7766'
+WHERE id_integrante = 1;
+
+UPDATE Integrante
+SET instrumento = 'Bateria e Percussão'
+WHERE id_integrante = 4;
+
+-- Atualizações na tabela Banda (2 registros)
+UPDATE Banda
+SET cache_base = 6800.00
+WHERE id_banda = 3;
+
+UPDATE Banda
+SET nome_banda = 'Balanço da Vila'
+WHERE id_banda = 5;
+
+-- Atualização na tabela LocalEvento (1 registro)
+UPDATE LocalEvento
+SET nome_local = 'Teatro Rival Refit - Centro Cultural',
+    ativo = FALSE
+WHERE id_local = 3;
+
+
+-- =========================================================================
+-- Cenário Y — Expurgo de Registros Inválidos (3 DELETEs)
+-- Ordem segura respeitando integridade referencial (tabelas filhas sem dependentes).
+-- =========================================================================
+
+-- 1. Remoção de cota de patrocínio encerrada/inválida
+DELETE FROM ShowPatrocinio
+WHERE id_show = 1 AND id_patrocinador = 3;
+
+-- 2. Remoção de equipamento de som retirado de operação
+DELETE FROM EquipamentoSom
+WHERE id_equipamento = 5;
+
+-- 3. Remoção de integrante desligado da banda
+DELETE FROM Integrante
+WHERE id_integrante = 2;
