@@ -1,16 +1,16 @@
 -- =========================================================================
--- PROJETO: SISTEMA CATÁLOGO DE BANDAS E SHOWS
--- ARQUIVO: script-ddl.sql (Definição da Estrutura do Banco de Dados)
--- =========================================================================
-
-DROP DATABASE IF EXISTS BandasShowsDB;
+-- PRSE IF EXISTS BandasShowsDB;
 CREATE DATABASE BandasShowsDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE BandasShowsDB;
 
 -- -------------------------------------------------------------------------
 -- 1. TABELA GENERO_MUSICAL (Tabela Pai)
 -- -------------------------------------------------------------------------
-CREATE TABLE GeneroMusical (
+CREATE TABLEOJETO: SISTEMA CATÁLOGO DE BANDAS E SHOWS
+-- ARQUIVO: script-ddl.sql (Definição da Estrutura do Banco de Dados)
+-- =========================================================================
+
+DROP DATABA GeneroMusical (
     id_genero INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nome_genero VARCHAR(50) NOT NULL UNIQUE,
     descricao VARCHAR(200) NOT NULL,
@@ -132,3 +132,32 @@ CREATE TABLE ShowPatrocinio (
     CONSTRAINT fk_sp_patrocinador 
         FOREIGN KEY (id_patrocinador) REFERENCES Patrocinador(id_patrocinador)
 );
+-- =========================================================================
+-- ETAPA 1: EVOLUÇÃO DA ESTRUTURA DO BANCO (ALTER TABLE)
+-- =========================================================================
+
+-- 1.1. Alteração na tabela SHOW
+-- Regra de negócio: A gestão precisa acompanhar o ciclo de vida de cada apresentação
+-- (Agendado, Realizado, Cancelado) e registrar a data da última atualização cadastral
+-- ou operacional, além de comportar valores de ingresso mais altos em grandes festivais.
+ALTER TABLE ShowEvento
+    ADD COLUMN status_show VARCHAR(20) NOT NULL DEFAULT 'Agendado'
+        CHECK (status_show IN ('Agendado', 'Realizado', 'Cancelado')),
+    ADD COLUMN data_ultima_atualizacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+ALTER TABLE ShowEvento
+    MODIFY COLUMN preco_ingresso DECIMAL(10, 2) NOT NULL;
+    -- Observação (PostgreSQL): use:
+    -- ALTER COLUMN preco_ingresso TYPE DECIMAL(10, 2);
+
+-- 1.2. Alteração na tabela LOCAL
+-- Regra de negócio: É necessário identificar rapidamente se uma casa de show está ativa
+-- para novos agendamentos (evitando exclusões de locais com histórico) e permitir nomes
+-- mais completos (como nomes fantasia longos ou razão social + unidade).
+ALTER TABLE local
+    ADD COLUMN ativo BOOLEAN NOT NULL DEFAULT TRUE;
+
+ALTER TABLE local
+    MODIFY COLUMN nome_local VARCHAR(150) NOT NULL;
+    -- Observação (PostgreSQL): use:
+    -- ALTER COLUMN nome_local TYPE VARCHAR(150);
