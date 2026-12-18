@@ -1,26 +1,23 @@
-# Sistema Catálogo de Bandas e Shows
+# BandasShowsDB
+Repositório criado para desenvolver um produto de software focado no catálogo de bandas e gestão de shows, projetado especificamente para atender às demandas de organizadores de eventos, produtores e empresários do mercado musical independente.
 
-## Minimundo (Descrição Detalhada do Contexto)
+## Contexto
+O BandasShowsDB é um sistema de gerenciamento de cadastros, agendamentos de apresentações e controle de patrocínios. Ele foi idealizado para simplificar o dia a dia da produção cultural, facilitando o cadastramento de bandas, integrantes, locais de evento, equipamentos e patrocinadores.
+O objetivo principal é garantir uma gestão centralizada, segura e totalmente integrada das informações da temporada de shows, substituindo planilhas isoladas e anotações manuais.
 
-No cenário do mercado musical independente, o gerenciamento de eventos, o agendamento de apresentações e o controle administrativo de grupos musicais costumam ocorrer de forma descentralizada — muitas vezes por meio de planilhas isoladas ou anotações manuais —, o que torna o processo suscetível a falhas de organização, conflitos de datas e perda de informações.
+- Cadastro de Bandas e Integrantes: Controle completo dos grupos musicais, estilos e músicos titulares (vinculados a uma única banda).
+- Cadastro de Locais e Equipamentos: Registro detalhado de casas de shows, teatros, capacidade máxima e inventário técnico.
+- Busca e Organização Flexível
+- Filtre e ordene o sistema facilmente por:
+  - Data do show e status da apresentação (`Agendado`, `Realizado`, `Cancelado`)
+  - Gênero musical e valor do ingresso
+  - Patrocinadores ativos e ociosos
+- Acesso Rápido a Informações Operacionais: Consulta facilitada, segura e centralizada de agenda consolidada e arrecadação de cotas por gênero musical.
 
-O **Sistema Catálogo de Bandas e Shows** foi projetado para resolver esse problema de falta de centralização de dados, oferecendo uma base relacional estruturada que permite a organizadores de eventos, produtores e empresários gerenciar de maneira integrada as bandas cadastradas, seus respectivos integrantes, os espaços disponíveis para apresentações, os equipamentos técnicos, o histórico completo de shows e os patrocínios firmados.
+## DIAGRAMA ENTIDADE E RELACIONAMENTO
 
-Para atender às necessidades operacionais do negócio, o banco de dados controla oito entidades principais:
+<img width="358" height="430" alt="Modelagem_BandasShows" src="https://github.com/user-attachments/assets/536d9f4f-b346-4704-b660-3b9d0046a5d3" />
 
-* **Gêneros Musicais (`GeneroMusical`):** Catálogo padronizado de estilos musicais (nome, descrição, origem histórica e status ativo) que classifica as bandas do sistema.
-* **Cadastro de Bandas (`Banda`):** Cada grupo musical registrado contém seu nome oficial, gênero musical vinculado, ano de formação, cidade de origem e cachê base.
-* **Gestão de Integrantes (`Integrante`):** Toda banda é composta por um ou mais músicos. Para cada músico, o sistema armazena o nome completo, CPF (identificador único), telefone de contato, instrumento principal e data de entrada. Por regra de negócio, cada músico pertence a apenas uma banda.
-* **Locais de Espetáculos (`LocalEvento`):** Catálogo de espaços físicos aptos a receber eventos (casas de shows, teatros, arenas), registrando nome, capacidade máxima, cidade, estado, tipo de espaço e indicador de status ativo (`ativo`).
-* **Equipamentos de Som e Luz (`EquipamentoSom`):** Inventário técnico pertencente a cada local de evento, controlando nome do equipamento, categoria, quantidade e estado de conservação.
-* **Agendamento e Histórico de Shows (`ShowEvento`):** Vincula uma banda específica a um local em uma data e horário determinados, registrando título do evento, preço do ingresso, status (`Agendado`, `Realizado` ou `Cancelado`), observações operacionais e data da última atualização. Uma banda pode realizar vários shows e um local pode sediar várias apresentações, mas cada show pertence a uma única banda e ocorre em um único local.
-* **Patrocinadores (`Patrocinador`):** Cadastro de empresas e marcas parceiras que financiam ou apoiam os espetáculos, com CNPJ único, segmento e e-mail de contato.
-* **Cotas de Patrocínio (`ShowPatrocinio`):** Relacionamento associativo (N:M) entre shows e patrocinadores, armazenando valor da cota, tipo de cota e data do contrato.
-
-Com essa estrutura centralizada, o sistema garante a integridade referencial das informações e permite executar consultas gerenciais essenciais para a rotina dos produtores, como agenda consolidada de shows, identificação de patrocinadores ociosos e indicadores de arrecadação por gênero musical.
-
-## Diagrama
-
-O diagrama Entidade-Relacionamento (DER) completo e atualizado está documentado no arquivo [`MER.md`](./MER.md).
+## DIAGRAMA RELACIONAL
 
 <img width="699" height="344" alt="modelo_diagrama" src="https://github.com/user-attachments/assets/1a78f3bb-90d3-4af1-894a-e02da0d5e4fb" />
