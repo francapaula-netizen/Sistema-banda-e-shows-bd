@@ -24,14 +24,7 @@ Com essa estrutura centralizada, o sistema garante a integridade referencial das
 O diagrama Entidade-Relacionamento (DER) completo e atualizado está documentado no arquivo [`MER.md`](./MER.md).
 
 ```mermaid
-erDiagram
-    GENERO_MUSICAL ||--o{ BANDA : classifica
-    BANDA ||--|{ INTEGRANTE : possui
-    LOCAL_EVENTO ||--o{ EQUIPAMENTO_SOM : dispoe
-    BANDA ||--o{ SHOW_EVENTO : realiza
-    LOCAL_EVENTO ||--o{ SHOW_EVENTO : sedia
-    SHOW_EVENTO ||--o{ SHOW_PATROCINIO : recebe
-    PATROCINADOR ||--o{ SHOW_PATROCINIO : financia
+
 <img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/19f807d9-afb3-422c-8d0d-261e73b7ad91" />
 
 
