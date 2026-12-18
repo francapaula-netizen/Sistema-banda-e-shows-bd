@@ -32,6 +32,7 @@ erDiagram
     LOCAL_EVENTO ||--o{ SHOW_EVENTO : sedia
     SHOW_EVENTO ||--o{ SHOW_PATROCINIO : recebe
     PATROCINADOR ||--o{ SHOW_PATROCINIO : financia
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/19f807d9-afb3-422c-8d0d-261e73b7ad91" />
 
 
 
