@@ -20,3 +20,4 @@ O objetivo principal é garantir uma gestão centralizada, segura e totalmente i
 
 ## DIAGRAMA RELACIONAL
 
+<img width="840" height="684" alt="DIAGRAMA" src="https://github.com/user-attachments/assets/d25a4732-fe2d-4145-9939-791fa3e59371" />
