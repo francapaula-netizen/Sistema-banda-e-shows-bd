@@ -20,4 +20,3 @@ O objetivo principal é garantir uma gestão centralizada, segura e totalmente i
 
 ## DIAGRAMA RELACIONAL
 
-<img width="358" height="430" alt="Modelagem_BandasShows" src="https://github.com/user-attachments/assets/536d9f4f-b346-4704-b660-3b9d0046a5d3" />
