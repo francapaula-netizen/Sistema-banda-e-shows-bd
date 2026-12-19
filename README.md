@@ -16,8 +16,8 @@ O objetivo principal é garantir uma gestão centralizada, segura e totalmente i
 
 ## DIAGRAMA ENTIDADE E RELACIONAMENTO
 
-<img width="358" height="430" alt="Modelagem_BandasShows" src="https://github.com/user-attachments/assets/536d9f4f-b346-4704-b660-3b9d0046a5d3" />
+<img width="699" height="344" alt="modelo_diagrama" src="https://github.com/user-attachments/assets/1a78f3bb-90d3-4af1-894a-e02da0d5e4fb" />
 
 ## DIAGRAMA RELACIONAL
 
-<img width="699" height="344" alt="modelo_diagrama" src="https://github.com/user-attachments/assets/1a78f3bb-90d3-4af1-894a-e02da0d5e4fb" />
+<img width="358" height="430" alt="Modelagem_BandasShows" src="https://github.com/user-attachments/assets/536d9f4f-b346-4704-b660-3b9d0046a5d3" />
