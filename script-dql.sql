@@ -1,17 +1,14 @@
 -- ============================================================================
 -- PROJETO: BandasShowsDB - Sistema Catálogo de Bandas e Shows
 -- ARQUIVO: script-dql.sql
--- DESCRIÇÃO: Registra as consultas de investigação (pré-DML) e relatórios
---            gerenciais analíticos (DQL)
+-- DESCRIÇÃO: Consultas de investigação (pré-DML) e relatórios analíticos (DQL)
 -- ============================================================================
 
--- Seleciona 'BandasShowsDB' como o banco ativo para execução das consultas.
 USE BandasShowsDB;
 
 -- ============================================================================
--- ETAPA 2 - PARTE A: INVESTIGAÇÃO PARA OS AJUSTES (UPDATES)
--- Registra as consultas prévias utilizadas para localizar os 8 registros
--- distribuídos em 4 tabelas antes de executar os comandos UPDATE no DML.
+-- INVESTIGAÇÃO PARA SANEAMENTO (UPDATES)
+-- Consultas que rodei antes de fazer os UPDATEs para descobrir os IDs exatos.
 -- ============================================================================
 
 -- 1, 2 e 3. Localiza os shows que precisam de atualização de observação, status ou preço.
@@ -51,9 +48,8 @@ WHERE id_local = 3;
 -- | 3        | Teatro Rival Refit | 450        | 1     |
 
 -- ============================================================================
--- ETAPA 2 - PARTE B: INVESTIGAÇÃO PARA EXCLUSÃO (DELETES)
--- Registra a localização dos 3 registros e a análise de dependências antes
--- da exclusão segura no script-dml.sql.
+-- INVESTIGAÇÃO PARA EXPURGO (DELETES)
+-- Consultas para localizar os 3 registros e checar se algum deles trava a exclusão.
 -- ============================================================================
 
 -- 1. Localiza o vínculo de patrocínio encerrado/inválido (tabela filha ShowPatrocinio).
@@ -121,8 +117,8 @@ ORDER BY s.data_show DESC, s.preco_ingresso DESC;
 -- | 1       | Noite do Rock Independente | 2026-03-14 | Ecos do Asfalto    | Rock Alternativo | Audio Club                           | São Paulo      | 60.00          | Realizado   | Show encerrado com lotação máxima e sem incidentes.     |
 
 -- 3.2. Relatório de Ociosidade ou Pendências (LEFT JOIN + WHERE ... IS NULL)
--- Pergunta de negócio: Quais patrocinadores cadastrados no sistema não possuem
--- nenhum contrato de patrocínio ativo vinculado a um show após o expurgo da base?
+-- Pergunta de negócio: Quais patrocinadores estão cadastrados, mas não têm nenhum
+-- show vinculado a eles depois da limpeza da base?
 SELECT
     p.id_patrocinador,
     p.nome_empresa,
@@ -130,7 +126,8 @@ SELECT
     p.email_contato
 FROM Patrocinador p
 LEFT JOIN ShowPatrocinio sp ON p.id_patrocinador = sp.id_patrocinador
-WHERE sp.id_show IS NULL
+LEFT JOIN ShowEvento s ON sp.id_show = s.id_show
+WHERE s.id_show IS NULL
 ORDER BY p.nome_empresa ASC;
 -- Resultado encontrado:
 -- | id_patrocinador | nome_empresa                | segmento            | email_contato                  |
